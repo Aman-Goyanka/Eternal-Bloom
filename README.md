@@ -10,7 +10,7 @@ A cinematic 3D experience where **approximately 23,000 expressions of “I love 
 
 [![🌸 Explore the Live Website](https://img.shields.io/badge/🌸_Explore-Live_Website-ec4899?style=for-the-badge)](https://eternalbloom.amangoyanka.eu.cc/)
 
-**[Visit EternalBloom](https://eternalbloom.amangoyanka.eu.cc/)** — experience the flower directly in your browser.
+To view the live project, open this website in your browser: https://eternalbloom.amangoyanka.eu.cc/
 
 <br/>
 
