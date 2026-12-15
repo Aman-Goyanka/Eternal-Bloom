@@ -1,10 +1,16 @@
 <div align="center">
 
-# 🌸 Love Words Flower
+# 🌸 EternalBloom
 
 ### A flower made of love, written in 117 languages.
 
 A cinematic 3D experience where **approximately 23,000 expressions of “I love you”** come together to form a blooming flower — each written in its own script.
+
+<br/>
+
+[![🌸 Explore the Live Website](https://img.shields.io/badge/🌸_Explore-Live_Website-ec4899?style=for-the-badge)](https://eternalbloom.amangoyanka.eu.cc/)
+
+**[Visit EternalBloom](https://eternalbloom.amangoyanka.eu.cc/)** — experience the flower directly in your browser.
 
 <br/>
 
