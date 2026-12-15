@@ -16,9 +16,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: Detect application changes
+    if: ${{ github.event_name != 'pull_request' || github.event.action != 'closed' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      app: ${{ steps.filter.outputs.app }}
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Detect files that need full verification
+        id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            app:
+              - 'code/**'
+              - '.github/workflows/ci.yml'
+
   verify:
     name: Build and browser checks
-    if: ${{ github.event_name != 'pull_request' || github.event.action != 'closed' }}
+    needs: changes
+    if: ${{ needs.changes.outputs.app == 'true' && (github.event_name != 'pull_request' || github.event.action != 'closed') }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -121,8 +146,8 @@ jobs:
 
   delete-previous-merged-branches:
     name: Remove previously merged cleanup branches
-    needs: verify
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.verify.result == 'success' }}
+    needs: [changes, verify]
+    if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' && (needs.verify.result == 'success' || (needs.verify.result == 'skipped' && needs.changes.outputs.app == 'false')) }}
     runs-on: ubuntu-latest
     steps:
       - name: Delete superseded merged branches
